@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SwiftParcel – Courier Booking & Tracking System
 ITUE301 Open-Book Practical Exam, Set A. Stack: React (Vite) + Express + MongoDB (Mongoose), JWT, bcrypt, node-cache, Node `events`.
 
@@ -30,3 +31,6 @@ ValidationError → 400 with message list; duplicate key (11000) → 409; CastEr
 
 ## Scaling analysis (3 instances behind a load balancer)
 `node-cache` lives in each process's memory, so each instance has its own copy: a hub toggled on instance A is invalidated only there, and B and C keep serving stale data for up to 60 s, with inconsistent hit rates. Replace it with a shared cache such as Redis. The in-process `EventEmitter` only reaches listeners in the same instance and loses events if that instance crashes, so move notifications to a durable queue/broker (RabbitMQ, Kafka, BullMQ on Redis) consumed by workers. Both changes make the API stateless: any instance can serve any request, and state lives in shared services (MongoDB, Redis, queue), which allows horizontal scaling.
+=======
+# itue301-exam-24dcs061-C
+>>>>>>> f4d479cdc80dfcb0079cf1d4abfaf6226a04292f

@@ -48,4 +48,12 @@ router.patch('/:id/status', authGuard, authorize('agent'), wrap(async (req, res)
   await parcel.save();
   res.json({ success: true, parcel });
 }));
+
+router.get('/', authGuard, authorize('agent'), wrap(async (req, res) => {
+  const parcels = await Parcel.find()
+    .sort({ createdAt: -1 })
+    .populate('originHubId', 'name city')
+    .populate('customerId', 'name email');
+  res.json({ success: true, parcels });
+}));
 module.exports = router;
